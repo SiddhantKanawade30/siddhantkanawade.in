@@ -4,9 +4,12 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Github, Linkedin, Mail, FileText, Twitter } from "lucide-react"
 import { Container } from "./components/Container"
-import { BlogList, ProjectList } from "./components/PortfolioLists"
 import { HeroWork } from "./components/HeroWork"
 import { Testimonials } from "./components/Testimonials"
+import { SectionHeader } from "./components/SectionHeader"
+import { ProjectStack } from "./components/ProjectStack"
+import { BlogIndex } from "./components/BlogIndex"
+import { Memory } from "./components/Memory"
 import projectsData from "@/data/projects.json"
 import { getBlogs } from "@/utils/mdx"
 
@@ -50,6 +53,7 @@ export default async function Home() {
 
   return (
     <main>
+      {/* ─── Hero + Summary (preserved) ─── */}
       <Container className="pt-12 sm:pt-16">
         <section className="grid items-start gap-9 md:grid-cols-[minmax(0,1fr)_280px] md:gap-14">
           <div>
@@ -66,7 +70,10 @@ export default async function Home() {
                 {summaryItems.map((item) => {
                   const content = (
                     <>
-                      <ArrowUpRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-slate-400" />
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ease-out group-hover/summary:-translate-y-0.5 group-hover/summary:translate-x-0.5"
+                      />
                       {item.logo && (
                         <Image src={item.logo} alt={item.logoAlt} width={22} height={22} className="mt-0.5 h-[22px] w-[22px] shrink-0 rounded-sm object-contain" />
                       )}
@@ -77,7 +84,7 @@ export default async function Home() {
                   return (
                     <li key={item.text}>
                       {item.href ? (
-                        <Link href={item.href} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2.5 transition-colors hover:text-slate-950">
+                        <Link href={item.href} target="_blank" rel="noopener noreferrer" className="group/summary flex items-start gap-2.5 transition-colors hover:text-slate-950">
                           {content}
                         </Link>
                       ) : (
@@ -107,35 +114,59 @@ export default async function Home() {
           <nav aria-label="Social links" className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-slate-600">
             <Link href="https://github.com/SiddhantKanawade30" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-slate-950"><Github size={16} aria-hidden="true" />GitHub</Link>
             <Link href="https://linkedin.com/in/siddhant-kanawade" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-slate-950"><Linkedin size={16} aria-hidden="true" />LinkedIn</Link>
-            <Link href="https://x.com/SiddKanawade30" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-slate-950"><Twitter size={16} aria-hidden="true" />X</Link>
+            <Link href="https://x.com/sidd_kanawade" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-slate-950"><Twitter size={16} aria-hidden="true" />X</Link>
             <Link href="mailto:kanawadesiddhant30@gmail.com" className="inline-flex items-center gap-2 transition-colors hover:text-slate-950"><Mail size={16} aria-hidden="true" />Email</Link>
             <Link href="/Siddhant_Kanawade_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-slate-950"><FileText size={16} aria-hidden="true" />Resume</Link>
           </nav>
         </div>
 
-        <div className="grid gap-12 py-12 md:grid-cols-2 md:gap-14 md:py-16">
-          <section aria-labelledby="home-projects-heading">
-            <div className="mb-2 flex items-center justify-between gap-4">
-              <h2 id="home-projects-heading" className="text-xs font-medium tracking-[0.16em] text-slate-500">PROJECTS</h2>
-              <Link href="/projects" className="text-sm text-slate-500 transition-colors hover:text-slate-950">View all projects <span aria-hidden="true">→</span></Link>
-            </div>
-            <ProjectList projects={projectsData.slice(0, 4)} showImages={false} />
-          </section>
-
-          <section aria-labelledby="home-blogs-heading">
-            <div className="mb-2 flex items-center justify-between gap-4">
-              <h2 id="home-blogs-heading" className="text-xs font-medium tracking-[0.16em] text-slate-500">BLOGS / WRITING</h2>
-              <Link href="/blogs" className="text-sm text-slate-500 transition-colors hover:text-slate-950">View all blogs <span aria-hidden="true">→</span></Link>
-            </div>
-            {latestBlogs.length > 0 ? (
-              <BlogList blogs={latestBlogs} />
-            ) : (
-              <p className="py-4 text-sm text-slate-500">No posts yet.</p>
-            )}
-          </section>
-        </div>
       </Container>
+
+      {/* ─── Experience ─── */}
       <HeroWork />
+
+      {/* ─── Projects ─── */}
+      <Container className="pt-12 md:pt-16">
+        <section aria-labelledby="home-projects-heading">
+          <SectionHeader
+            id="home-projects-heading"
+            title="Projects"
+            description="A few things I've built, from hackathon projects to side experiments."
+          />
+          <ProjectStack projects={projectsData.slice(0, 4)} className="mt-10 md:mt-14" />
+          <div className="mt-12 flex justify-center md:mt-16">
+            <Link
+              href="/projects"
+              aria-label="More projects"
+              className="text-sm text-slate-600 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-slate-950 hover:decoration-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-900"
+            >
+              More <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </section>
+      </Container>
+
+      {/* ─── Writing ─── */}
+      <Container className="pt-12 md:pt-16">
+        <section aria-labelledby="home-blogs-heading">
+          <SectionHeader
+            id="home-blogs-heading"
+            title="Writing"
+            description="Notes on what I'm learning and building."
+            action={{ label: "View all posts", href: "/blogs" }}
+          />
+          {latestBlogs.length > 0 ? (
+            <BlogIndex blogs={latestBlogs} className="mt-8" />
+          ) : (
+            <p className="mt-8 py-4 text-sm text-slate-500">No posts yet.</p>
+          )}
+        </section>
+      </Container>
+
+      {/* ─── Memories ─── */}
+      <Memory />
+
+      {/* ─── Let's connect ─── */}
       <Testimonials />
     </main>
   )

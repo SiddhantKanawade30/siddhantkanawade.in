@@ -9,8 +9,9 @@ export const Navbar = () => {
     const pathname = usePathname()
 
     const navItems = [
-        { label: "Projects", href: "/projects" },
-        { label: "Blogs", href: "/blogs" },
+        { label: "Projects", href: "/projects", desktopOnly: false },
+        { label: "Blogs", href: "/blogs", desktopOnly: false },
+        { label: "Memories", href: "/#memories", desktopOnly: true },
     ]
 
     return (
@@ -33,6 +34,8 @@ export const Navbar = () => {
                                     key={item.href}
                                     aria-current={isActive ? "page" : undefined}
                                     className={`border-b py-2 text-[0.7rem] transition-colors hover:text-slate-950 sm:px-1 sm:text-sm ${
+                                        item.desktopOnly ? "hidden md:inline-flex" : ""
+                                    } ${
                                         isActive
                                             ? "border-slate-900 font-medium text-slate-900"
                                             : "border-transparent text-slate-500"

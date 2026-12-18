@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Github, FileText, Twitter, Linkedin } from "lucide-react";
 import { TextLoopCustomVariantsTransition } from "./ui/textLoop";
@@ -9,13 +8,14 @@ export const Hero = () => {
     <div className="flex flex-col md:flex-row md:pb-7 pt-15 md:pt-0 p-4 overflow-x-auto items-center md:items-start">
       <div className="md:pl-3 min-w-0 text-center md:text-left">
         <div className="flex flex-col md:flex-row items-center md:items-start">
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
         src="/profile.webp"
         alt="Avatar"
         className="w-34 h-40 md:w-40 md:h-47 p-2 rounded-2xl flex-shrink-0 mb-4 md:mb-0"
         width={150}
         height={150}
-        priority
+        loading="eager"
       /> 
       <div className="p-3">
         <h1 className="text-2xl md:text-4xl md:pt-4 font-bold tracking-tight text-primary">
@@ -51,7 +51,7 @@ export const Hero = () => {
             <FileText size={20} />
           </Link>
           <Link 
-            href="https://x.com/SiddKanawade30" 
+            href="https://x.com/sidd_kanawade" 
             target="_blank" 
             rel="noopener noreferrer"
             className="text-secondary hover:text-primary transition-colors p-2 rounded-lg shadow-siddhant hover:bg-neutral-100"

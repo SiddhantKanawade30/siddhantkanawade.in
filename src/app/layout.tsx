@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     description:
       "Freelance MERN stack developer building production-grade systems.",
     images: ["https://siddhantkanawade.in/opengraph-image.webp"],
-    creator: "@SiddKanawade30",
+    creator: "@sidd_kanawade",
   },
 };
 

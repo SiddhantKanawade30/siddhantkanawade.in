@@ -18,7 +18,7 @@ const links = [
     {
         label: "X",
         Icon: <Twitter />,
-        href: "https://x.com/SiddKanawade30"
+        href: "https://x.com/sidd_kanawade"
     },
     {
         label: "Email",
