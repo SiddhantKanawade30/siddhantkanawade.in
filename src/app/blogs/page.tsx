@@ -1,8 +1,8 @@
 import { Container } from "../components/Container";
 import { Metadata } from "next";
 import { getBlogs } from "@/utils/mdx";
-import Link from "next/link"
-import { BlogList } from "../components/PortfolioLists"
+import Link from "next/link";
+import { BlogIndex } from "../components/BlogIndex";
 
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default async function BlogsPage() {
         </header>
 
         {sortedBlogs.length > 0 ? (
-          <BlogList blogs={sortedBlogs} />
+          <BlogIndex blogs={sortedBlogs} className="mt-0" />
         ) : (
           <p className="border-y border-neutral-200/80 py-6 text-sm text-slate-500">
             No posts yet. I&apos;m working on something to share.
