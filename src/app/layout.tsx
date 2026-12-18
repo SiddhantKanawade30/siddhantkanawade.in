@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   title: "Siddhant A Kanawade | Full-Stack Developer & Freelancer",
   description:
-    "Professional portfolio of Siddhant A Kanawade — Full-Stack developer, freelance software engineer",
+    "Siddhant A Kanawade — Full-Stack developer, Software engineer & freelance",
   keywords: [
     "Siddhant A Kanawade",
     "Full Stack Developer",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Siddhant A Kanawade — Full-Stack Developer & Freelancer",
     description:
-      "Explore my work, projects and professional portfolio built using Next.js. I have hands on experience in MERN stack, Prisma as ORM , Next.js, Tailwind css, shadcn, typescript",
+      "Explore my work, projects and portfolio. I love building jaw dropping projects and asthetic websites. ",
     url: "https://siddhantkanawade.in",
     siteName: "Siddhant's Portfolio",
     images: [
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Siddhant A Kanawade | Developer Portfolio",
     description:
-      "Freelance MERN stack developer building production-grade systems.",
+      "Explore my work, projects and portfolio.",
     images: ["https://siddhantkanawade.in/opengraph-image.webp"],
     creator: "@sidd_kanawade",
   },
