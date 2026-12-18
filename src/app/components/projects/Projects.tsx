@@ -1,10 +1,10 @@
 import { Container } from "../Container"
-import { ProjectList } from "../PortfolioLists"
+import { ProjectGrid } from "../ProjectGrid"
 
 export const Projects = () => {
   return (
     <Container className="pb-12">
-      <ProjectList showImages={false} />
+      <ProjectGrid />
     </Container>
   )
 }

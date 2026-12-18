@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Globe } from "lucide-react"
 import GithubIcon from "@public/github-icon.svg"
@@ -27,12 +26,11 @@ export function ProjectList({
           >
             {showImages && (
               <span className="relative mt-0.5 h-12 w-12 shrink-0 overflow-hidden rounded-md border border-neutral-200/80 bg-white">
-                <Image
-                  src={projectImages[project.image]}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={(projectImages[project.image] as {src: string}).src ?? project.image}
                   alt=""
-                  fill
-                  sizes="48px"
-                  className="object-cover transition-opacity group-hover:opacity-90"
+                  className="h-full w-full object-cover transition-opacity group-hover:opacity-90"
                 />
               </span>
             )}
@@ -67,7 +65,7 @@ export function ProjectList({
                 title="GitHub repository"
                 className="rounded p-1 transition-colors hover:bg-neutral-100 hover:text-slate-900"
               >
-                <Image src={GithubIcon} alt="" width={16} height={16} />
+                <GithubIcon width={16} height={16} alt="" />
               </Link>
             )}
           </div>

@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Container } from "@/app/components/Container"
@@ -6,9 +5,16 @@ import { ArrowUpRight, Link as LinkIcon } from "lucide-react"
 import GithubIcon from "@public/github-icon.svg"
 import { projectImages } from "@/app/components/projects/projectImages"
 import projectsData from "@/data/projects.json"
+import type { StaticImageData } from "next/image"
 
 export async function generateStaticParams() {
   return projectsData.map((project) => ({ slug: project.slug }))
+}
+
+/** Extract src from a static asset import. */
+function imgSrc(src: string | StaticImageData): string {
+  if (typeof src === "string") return src
+  return (src as StaticImageData).src
 }
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -18,6 +24,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   if (!project) {
     notFound()
   }
+
+  const imageSrc = imgSrc(projectImages[project.image])
 
   return (
     <main>
@@ -44,24 +52,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               aria-label={`Visit ${project.name} (opens in a new tab)`}
               className="absolute inset-0"
             >
-              <Image
-                src={projectImages[project.image]}
-                alt=""
-                fill
-                sizes="(max-width: 1024px) 100vw, 1024px"
-                className="object-cover transition-opacity hover:opacity-95"
-                priority
-              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={imageSrc} alt="" className="h-full w-full object-contain transition-opacity hover:opacity-95" />
             </Link>
           ) : (
-            <Image
-              src={projectImages[project.image]}
-              alt={project.name}
-              fill
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              className="object-cover"
-              priority
-            />
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={imageSrc} alt={project.name} className="h-full w-full object-contain" />
           )}
         </div>
 
@@ -92,7 +88,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-slate-700 transition-colors hover:text-slate-950"
               >
-                <Image src={GithubIcon} alt="" width={16} height={16} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={GithubIcon.src} alt="" width={16} height={16} />
                 View source
                 <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
               </Link>
